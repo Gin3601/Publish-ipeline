@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 400" width="700" height="400" role="img" aria-label="占位图">
   <rect x="0" y="0" width="700" height="400" fill="var(--paper)"/>
   <rect x="24" y="24" width="652" height="352" fill="none" stroke="var(--accent)" stroke-width="1.5" stroke-dasharray="6 6"/>
-  <text x="350" y="196" text-anchor="middle" font-family="Consolas, monospace" font-size="26" fill="var(--muted)">PLACEHOLDER</text>
-  <text x="350" y="236" text-anchor="middle" font-family="Microsoft YaHei, sans-serif" font-size="18" fill="var(--muted)">把 figs/ 里的同名 svg 换成真图</text>
+  <text x="350" y="192" text-anchor="middle" font-family="'JetBrains Mono','Cascadia Mono',Consolas,monospace" font-size="24" letter-spacing="1" fill="var(--muted)">PLACEHOLDER</text>
+  <text x="350" y="240" text-anchor="middle" font-family="'Noto Sans SC','Microsoft YaHei',sans-serif" font-size="16" fill="var(--muted)">把 figs/ 里的同名 svg 换成真图</text>
 </svg>

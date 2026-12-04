@@ -1,66 +1,100 @@
-﻿/* ===== 任务作用域样式（仅本文件） ===== */
+/* ===== 小红书卡片版式 =====
+   两条硬规则，改版式时别破坏：
+   1) 垂直节奏走 8px 网格（--sp-*），行高一律用整数 px，不写 1.55 这种倍数。
+   2) 所有正文/标题/大数字的「视觉左缘」必须落在同一条 80px 基线上；
+      大字号字形自带左边距，用 --opt-* 负 margin 补偿，别用 padding 把整块推走。 */
+
 :root{
   --paper:#fafaf8; --ink:#0a0a0a; --accent:#002FA7;
   --text-body:#1c1c1c; --text-secondary:#5a5a5a; --text-helper:#8a8a8a;
   --line:#e4e4e0; --grey-1:#f1f1ee;
+
+  /* 8px 网格 */
+  --sp-1:8px;  --sp-2:16px; --sp-3:24px; --sp-4:32px;
+  --sp-5:40px; --sp-6:48px; --sp-7:56px; --sp-8:64px;
+  --sp-9:72px; --sp-10:80px; --sp-11:88px; --sp-12:96px;
+
+  --pad-x:80px; --pad-y:96px;
+
+  /* 字体全部走本机可用字体：不依赖 Google Fonts（国内拉不到会整版飘）。
+     mono 栈里保留中文字体，避免中文回落到宋体。 */
+  --sans:'Inter','Segoe UI','Noto Sans SC','Microsoft YaHei',system-ui,sans-serif;
+  --mono:'JetBrains Mono','Cascadia Mono',Consolas,'Noto Sans SC',monospace;
+
+  /* 大字号光学左缘补偿（相对字号 em）：
+     168px 的数字比 96px 标题的字形左边距更大，分开给，别共用一个值。 */
+  --opt-h1:-.045em; --opt-h2:-.035em; --opt-num:-.085em; --opt-figure:-.07em;
 }
 *{box-sizing:border-box; margin:0; padding:0;}
-body{background:#8f8f8f; font-family:'Noto Sans SC',Inter,'Microsoft YaHei',sans-serif;}
-.wrap{padding:40px; display:flex; flex-direction:column; gap:40px; align-items:flex-start;}
+html,body{-webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale;}
+body{background:#8f8f8f; font-family:var(--sans);}
+.wrap{padding:var(--sp-5); display:flex; flex-direction:column; gap:var(--sp-5); align-items:flex-start;}
 
 .poster{width:1080px; height:1440px; background:var(--paper); color:var(--ink); position:relative; overflow:hidden; flex:none;}
-.poster .content{padding:96px 80px; height:100%; display:flex; flex-direction:column;}
+.poster .content{padding:var(--pad-y) var(--pad-x); height:100%; display:flex; flex-direction:column;}
 
-.x-kick{font-family:'JetBrains Mono',monospace; font-size:20px; font-weight:500; letter-spacing:.18em; text-transform:uppercase; color:var(--text-helper);}
-.x-meta{font-family:'JetBrains Mono',monospace; font-size:20px; font-weight:500; letter-spacing:.05em; color:var(--text-helper);}
-.x-num{font-weight:200; font-size:168px; line-height:.86; letter-spacing:-.045em; color:var(--accent);}
-.x-h1{font-size:96px; font-weight:300; line-height:1.06; letter-spacing:-.02em;}
-.x-h2{font-size:56px; font-weight:400; line-height:1.16; letter-spacing:-.01em;}
-.x-lead{font-size:32px; font-weight:400; line-height:1.55; color:var(--text-body);}
-.x-body{font-size:26px; font-weight:400; line-height:1.6; color:var(--text-body);}
-.x-small{font-size:22px; font-weight:500; line-height:1.55; color:var(--text-secondary);}
+/* ---------- 字级 ---------- */
+.x-kick{font-family:var(--mono); font-size:20px; line-height:24px; font-weight:500; letter-spacing:.12em; text-transform:uppercase; color:var(--text-helper);}
+.x-meta{font-family:var(--mono); font-size:20px; line-height:24px; font-weight:500; letter-spacing:.04em; color:var(--text-helper);}
+.x-num{font-weight:200; font-size:168px; line-height:144px; letter-spacing:-.04em; margin-left:var(--opt-num); color:var(--accent); font-variant-numeric:tabular-nums;}
+.x-h1{font-size:96px; font-weight:300; line-height:104px; letter-spacing:-.02em; margin-left:var(--opt-h1); text-wrap:balance;}
+.x-h2{font-size:56px; font-weight:400; line-height:64px; letter-spacing:-.01em; margin-left:var(--opt-h2); text-wrap:balance;}
+.x-lead{font-size:32px; line-height:48px; font-weight:400; color:var(--text-body); text-wrap:pretty;}
+.x-body{font-size:26px; line-height:40px; font-weight:400; color:var(--text-body); text-wrap:pretty;}
+.x-small{font-size:22px; line-height:32px; font-weight:500; color:var(--text-secondary); text-wrap:pretty;}
 
-.x-top{display:flex; justify-content:space-between; align-items:baseline; padding-bottom:18px; border-bottom:1px solid var(--line);}
+/* ---------- 页眉 / 页脚 ---------- */
+.x-top{display:flex; justify-content:space-between; align-items:baseline; gap:var(--sp-3); padding-bottom:var(--sp-2); border-bottom:1px solid var(--line);}
 .x-rule{height:1px; background:var(--line);}
 .x-grow{flex:1;}
-.x-strip{display:flex; gap:40px; padding-top:20px; border-top:1px solid var(--line); font-family:'JetBrains Mono',monospace; font-size:20px; color:var(--text-helper);}
-.x-strip b{font-weight:500; color:var(--ink);}
+.x-strip{display:grid; grid-auto-flow:column; grid-auto-columns:1fr; gap:var(--sp-3); align-items:baseline; padding-top:var(--sp-2); border-top:1px solid var(--line); font-family:var(--mono); font-size:20px; line-height:24px; color:var(--text-helper);}
+.x-strip span{min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
+.x-strip b{font-weight:500; color:var(--ink); font-variant-numeric:tabular-nums;}
 
-/* 19 格矩阵 */
-.x-matrix{display:grid; grid-template-columns:repeat(5, 96px); gap:28px; margin-top:56px;}
+/* ---------- 19 格矩阵 ---------- */
+.x-matrix{display:grid; grid-template-columns:repeat(5, 96px); gap:var(--sp-3); margin-top:var(--sp-7);}
 .x-matrix span{width:96px; height:96px; border:1px solid var(--ink);}
 .x-matrix span.f{background:var(--accent); border-color:var(--accent);}
-.x-matrix-cap{margin-top:26px; font-family:'JetBrains Mono',monospace; font-size:20px; color:var(--text-helper); letter-spacing:.05em;}
+.x-matrix-cap{margin-top:var(--sp-3); font-family:var(--mono); font-size:20px; line-height:32px; color:var(--text-helper); letter-spacing:.04em;}
 
-/* 卡片格 */
-.x-grid2{display:grid; grid-template-columns:1fr 1fr; gap:28px;}
-.x-cell{border:1px solid var(--line); padding:34px 30px; display:flex; flex-direction:column; gap:14px;}
-.x-cell .g{display:flex; align-items:baseline; gap:14px;}
-.x-cell .n{font-weight:200; font-size:64px; letter-spacing:-.03em; line-height:1;}
-.x-cell .t{font-size:26px; font-weight:500;}
-.x-cell .names{font-family:'JetBrains Mono',monospace; font-size:21px; line-height:1.8; color:var(--text-secondary); word-break:break-word;}
+/* ---------- 卡片格 ---------- */
+.x-grid2{display:grid; grid-template-columns:1fr 1fr; gap:var(--sp-3);}
+.x-grid2.fill{flex:1;}  /* 清单卡内容少，让格子吃掉多余高度，别在底部留一大片空 */
+.x-cell{border:1px solid var(--line); padding:var(--sp-4); display:flex; flex-direction:column; gap:var(--sp-2);}
+.x-cell .g{display:flex; align-items:baseline; gap:var(--sp-2);}
+.x-cell .n{font-weight:200; font-size:64px; line-height:64px; letter-spacing:-.03em; font-variant-numeric:tabular-nums;}
+.x-cell .t{font-size:26px; line-height:40px; font-weight:500;}
+.x-cell .names{font-family:var(--mono); font-size:20px; line-height:32px; color:var(--text-secondary); word-break:break-word;}
 .x-cell.hot{border-color:var(--accent);}
 .x-cell.hot .n,.x-cell.hot .t{color:var(--accent);}
 
-.x-code{background:var(--grey-1); padding:34px 32px; font-family:'JetBrains Mono',monospace; font-size:23px; line-height:1.9; color:#222; white-space:pre-wrap;}
+/* ---------- 代码块 ---------- */
+.x-code{background:var(--grey-1); padding:var(--sp-4); font-family:var(--mono); font-size:23px; line-height:40px; color:#222; white-space:pre-wrap;}
 .x-code .k{color:var(--accent);}
-.x-code.sm{font-size:22px; line-height:1.95;}
+.x-code.sm{font-size:22px; line-height:40px;}
 
+/* ---------- 字段表 ---------- */
 .x-ledger{display:flex; flex-direction:column;}
-.x-row{display:grid; grid-template-columns:220px 1fr; gap:28px; padding:40px 0; border-top:1px solid var(--line); align-items:start;}
-.x-row .lb{font-family:'JetBrains Mono',monospace; font-size:21px; color:var(--text-helper); letter-spacing:.03em; padding-top:4px;}
-.x-row .tx{font-size:26px; line-height:1.55;}
-.x-row .tx code{font-family:'JetBrains Mono',monospace; font-size:22px; display:block; line-height:1.9;}
+.x-ledger.fill{flex:1;}  /* 行数少的卡，把多余高度均摊到每一行，避免一条大空白 */
+.x-ledger.fill .x-row{flex:1; align-content:center;}
+.x-row{display:grid; grid-template-columns:200px 1fr; gap:var(--sp-4); padding:var(--sp-5) 0; border-top:1px solid var(--line); align-items:baseline;}
+.x-row .lb{font-family:var(--mono); font-size:20px; line-height:32px; color:var(--text-helper); letter-spacing:.02em;}
+.x-row .tx{font-size:26px; line-height:40px; text-wrap:pretty;}
+.x-row .tx code{font-family:var(--mono); font-size:22px; display:block; line-height:40px;}
 
-.x-kpi .r{display:flex; align-items:baseline; justify-content:space-between; padding:28px 0; border-top:1px solid var(--line);}
-.x-kpi .v{font-weight:200; font-size:104px; line-height:.95; letter-spacing:-.035em;}
-.x-kpi .l{font-family:'JetBrains Mono',monospace; font-size:20px; color:var(--text-helper); text-align:right; max-width:360px; line-height:1.5;}
+/* ---------- 指标 ---------- */
+.x-kpi .r{display:flex; align-items:baseline; justify-content:space-between; gap:var(--sp-4); padding:var(--sp-4) 0; border-top:1px solid var(--line);}
+.x-kpi.fill{flex:1; display:flex; flex-direction:column;}  /* 指标行数少的卡，让每行吃掉多余高度 */
+.x-kpi.fill .r{flex:1; align-items:center;}
+.x-kpi .v{font-weight:200; font-size:104px; line-height:96px; letter-spacing:-.035em; margin-left:var(--opt-figure); font-variant-numeric:tabular-nums;}
+.x-kpi .l{font-family:var(--mono); font-size:20px; line-height:32px; color:var(--text-helper); text-align:right; max-width:360px;}
 
-.x-notes{display:grid; grid-template-columns:repeat(3, 1fr); gap:26px;}
-.x-note{border-top:2px solid var(--accent); padding-top:20px;}
-.x-note .h{font-size:26px; font-weight:500; margin-bottom:10px;}
-.x-note .b{font-size:22px; line-height:1.6; color:var(--text-secondary);}
+/* ---------- 三栏注 ---------- */
+.x-notes{display:grid; grid-template-columns:repeat(3, 1fr); gap:var(--sp-3);}
+.x-note{border-top:2px solid var(--accent); padding-top:var(--sp-3);}
+.x-note .h{font-size:26px; line-height:40px; font-weight:500; margin-bottom:var(--sp-1);}
+.x-note .b{font-size:22px; line-height:32px; color:var(--text-secondary); text-wrap:pretty;}
 
-.x-accentbar{background:var(--accent); color:#fff; padding:34px 36px; display:flex; justify-content:space-between; align-items:center;}
-.x-accentbar .a{font-family:'JetBrains Mono',monospace; font-size:26px; letter-spacing:.04em;}
-.x-accentbar .b{font-family:'JetBrains Mono',monospace; font-size:20px; opacity:.8;}
+.x-accentbar{background:var(--accent); color:#fff; padding:var(--sp-4); display:flex; justify-content:space-between; align-items:baseline; gap:var(--sp-4);}
+.x-accentbar .a{font-family:var(--mono); font-size:26px; line-height:32px; letter-spacing:.04em;}
+.x-accentbar .b{font-family:var(--mono); font-size:20px; line-height:32px; opacity:.8;}

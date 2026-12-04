@@ -53,12 +53,54 @@ node check.mjs 2026-12-01-openai     # 4. 体检，全绿再发
 
 或者直接对 agent 说「按 `<slug>` 出一期」，它会自己跑完 4 步并汇报体检结果。
 
+## 从任意来源取料（可选）
+
+第 1 步不一定要自己写。`news.mjs` 把外部来源归一成同一种素材条目，再生成一期骨架——**不绑定任何插件**。
+
+```bash
+node news.mjs sources                                   # 看有哪些来源
+node news.mjs pick  --days=2 --min=7 --limit=12          # 看候选（默认读 RSS 新闻精选的库）
+node news.mjs pack  2026-12-04-minimax-m4 --tag=MoE      # 建一期
+```
+
+| `--from` | 来源 |
+|---|---|
+| 省略 | dsh-rss-news-daily 的 `store.db`（唯一自带 LLM 分数和标签的来源） |
+| `rss:<url>` | RSS / Atom，远程直接抓 |
+| `json:<path>` | JSON 数组或 `{items:[]}`，字段名不同用 `--map` 映射 |
+| `md:<path>` | Markdown 的链接清单（`- [标题](url)` 或 `1. [标题](url)`），或 `##` 小节 |
+| `csv:<path>` | CSV / TSV，表头用 `--map` 对 |
+
+```bash
+# 自己的脚本导出的 JSON
+node news.mjs pack 2026-12-04-x --from=json:./export.json \
+  --map=title:name,url:link,date:publishedAt,score:weight
+
+# 别人发来的 Excel 导出的表
+node news.mjs pack 2026-12-04-y --from=csv:./rows.csv \
+  --map=title:标题,url:链接,date:日期,score:评分
+
+# 任意博客的 RSS
+node news.mjs pack 2026-12-04-z --from=rss:https://example.com/feed.xml --days=30
+
+# 上次生成的日报 markdown（会自动读出 来源 · 日期 · 评分 · #标签）
+node news.mjs pack 2026-12-04-w --from=md:./digests/2026-11-27-rss-briefing.md --days=30
+```
+
+`pack` 会多做一份 `content/<slug>/news-material.md`：入选条的 标题 / 来源 / 日期 / 分数 / 标签 / 链接 / 摘要，外加**交叉标签统计**（同一标签被 ≥2 条命中 = 可能是本期主线）。`issue.md` 的标题栏目、`xhs.json` 封面的条数/来源数/时间窗也会填成真实值。
+
+**它不给成稿。** 素材是别人写的标题和摘要，直接抄会变成排比句堆砌。正文要自己重写（顺着交叉标签找到主线，给一个判断），卡片里的 `待写` 要自己换掉。
+
+要接一个没有适配器的来源，把它归一成 `{ title, url, source, date, score, reason, tags[], summary }` 即可：在 `lib/sources/` 加个文件导出 `{ id, label, load }`，在 `index.mjs` 的 `REGISTRY` 登记一行。只做打分（自己跑模型或人工标）不必写适配器，导出成 JSON 走 `--from=json` 就行。
+
 ## 目录
 
 ```
 .
 ├── new.mjs / build.mjs / render.mjs / check.mjs / doctor.mjs
+├── news.mjs      任意来源 → 一期的取料桥（可选）
 ├── lib/          wechat.mjs（Markdown→HTML） xhs.mjs（JSON→卡片） png.mjs theme.mjs figs.mjs
+│   └── sources/  来源适配器：sqlite / rss / json / markdown / csv + util.mjs
 ├── templates/    wechat.css（公众号版式） xhs.css（卡片版式） themes/*.json（9 套配色）
 ├── content/      _template/（新一期从这里复制）
 ├── out/          产物（已 gitignore）
@@ -74,19 +116,21 @@ node check.mjs 2026-12-01-openai     # 4. 体检，全绿再发
 - 插图放 `content/<slug>/figs/*.svg`，正文用 `{{FIG 文件名 | 图注}}` 引用
 - `:::note 一句话` 变成左侧竖线提示块
 - 公众号：`<h2>` ≥ 3 个、插图 ≥ 1 张，否则体检不过
-- 卡片：7 张固定版式，安全区已写死在 CSS 里
+- 卡片：7 张固定版式，安全区已写死在 CSS 里；间距走 8px 网格，正文/标题/大数字共用一条 80px 左基线
+- 插图：画布宽 700、安全区 16；`lib/figs.mjs` 的 helper 负责居中、截断和防越界
 
 ## 体检会拦什么
 
-- 公众号：未替换占位符、缺 H1、插图 < 1、小节 < 3、外链图片
-- 卡片：尺寸不是 1080×1440、内容出安全区、最大连续空白 > 216px
+- 公众号：未替换占位符、缺 H1、插图 < 1、小节 < 3、外链图片、插图文字或图元出画布
+- 卡片：尺寸不是 1080×1440、内容出安全区、最大连续空白 > 216px、左基线跑偏、非封面卡首块起点不齐
 
 ## 已知边界
 
 1. **公众号插图是内联 SVG，粘进编辑器会掉。** 需按 `figs/` 顺序手动上传 4 张 PNG。
 2. **卡片渲染依赖本机 Chrome**（`CHROME` 环境变量可覆盖路径）。
-3. **不含抖音。** 9:16 口播稿另做，文字可复用 `xhs.json`。
-4. **换风格只改 CSS 变量**，别在内容文件里覆盖样式。
+3. **卡片字体只用本机字体**，不引 Google Fonts（国内拉不到，等不到字体整版会飘）；字体栈在 `templates/xhs.css` 的 `--sans` / `--mono`。
+4. **不含抖音。** 9:16 口播稿另做，文字可复用 `xhs.json`。
+5. **换风格只改 CSS 变量**，别在内容文件里覆盖样式。
 
 ## 许可
 
