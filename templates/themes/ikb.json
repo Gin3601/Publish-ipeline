@@ -1,0 +1,33 @@
+{
+  "id": "ikb",
+  "name": "拾元 · 蓝青",
+  "desc": "取 10 元主色：靛蓝 + 冷白",
+  "wechat": {
+    "--paper": "#f3f7fa",
+    "--ink": "#0b1a24",
+    "--body": "#1b2b36",
+    "--muted": "#6a7c88",
+    "--accent": "#1f618d",
+    "--accent-2": "#4e9bc4",
+    "--hair": "#dce6ec",
+    "--wash": "#e5eff4"
+  },
+  "xhs": {
+    "--paper": "#f3f7fa",
+    "--ink": "#0b1a24",
+    "--accent": "#1f618d",
+    "--accent-2": "#4e9bc4",
+    "--text-body": "#1b2b36",
+    "--text-secondary": "#6a7c88",
+    "--text-helper": "#6a7c88",
+    "--line": "#dce6ec",
+    "--grey-1": "#e5eff4"
+  },
+  "palette": [
+    "#1f618d",
+    "#2a7f8e",
+    "#4e9bc4",
+    "#0f3f5e",
+    "#7fb8c9"
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "id": "sage",
+  "name": "伍拾 · 绿黄",
+  "desc": "取 50 元主色：深绿 + 灰绿纸",
+  "wechat": {
+    "--paper": "#f3f8f3",
+    "--ink": "#0e1f15",
+    "--body": "#1f3326",
+    "--muted": "#6a8574",
+    "--accent": "#1e8449",
+    "--accent-2": "#7fa650",
+    "--hair": "#dce8de",
+    "--wash": "#e7f1e6"
+  },
+  "xhs": {
+    "--paper": "#f3f8f3",
+    "--ink": "#0e1f15",
+    "--accent": "#1e8449",
+    "--accent-2": "#7fa650",
+    "--text-body": "#1f3326",
+    "--text-secondary": "#6a8574",
+    "--text-helper": "#6a8574",
+    "--line": "#dce8de",
+    "--grey-1": "#e7f1e6"
+  },
+  "palette": [
+    "#1e8449",
+    "#3fa46a",
+    "#7fa650",
+    "#0f5a32",
+    "#a8c36b"
+  ]
+}

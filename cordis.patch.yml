@@ -1,0 +1,6 @@
+# dsh-publish-pipeline bundle patch.
+# 单行 insert：profile 层可用同 id 行覆盖 config。
+- insert:
+    - id: publish-pipeline
+      name: 'dsh-publish-pipeline'
+      config: {}

@@ -1,0 +1,32 @@
+{
+  "id": "night",
+  "name": "夜色",
+  "desc": "墨蓝底 + 柔和薄荷，暗色不刺眼",
+  "wechat": {
+    "--paper": "#141b24",
+    "--ink": "#f2f3ef",
+    "--body": "#cfd6d8",
+    "--muted": "#84909a",
+    "--accent": "#66d9c0",
+    "--accent-2": "#4fb3a0",
+    "--hair": "#28323d",
+    "--wash": "#1a222c"
+  },
+  "xhs": {
+    "--paper": "#141b24",
+    "--ink": "#f2f3ef",
+    "--accent": "#66d9c0",
+    "--accent-2": "#4fb3a0",
+    "--text-body": "#cfd6d8",
+    "--text-secondary": "#84909a",
+    "--text-helper": "#84909a",
+    "--line": "#28323d",
+    "--grey-1": "#1a222c"
+  },
+  "palette": [
+    "#66d9c0",
+    "#7c8cff",
+    "#4fb3a0",
+    "#a0a8ff"
+  ]
+}

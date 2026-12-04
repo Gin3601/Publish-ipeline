@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "发布流水线",
+    "description": "一期内容两个出口：Markdown 出公众号长文 HTML，JSON 出小红书 7 张 3:4 卡片，附发布前体检。装完对 agent 说「出一期」即可。",
+    "detail": "docs/DETAIL.md"
+  }
+}

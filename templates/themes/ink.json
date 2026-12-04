@@ -1,0 +1,33 @@
+{
+  "id": "ink",
+  "name": "壹佰 · 红紫",
+  "desc": "取 100 元主色：砖红 + 暖白纸",
+  "wechat": {
+    "--paper": "#fbf6f1",
+    "--ink": "#241512",
+    "--body": "#33201c",
+    "--muted": "#8a6f66",
+    "--accent": "#a6322a",
+    "--accent-2": "#8e2b4f",
+    "--hair": "#eadfd8",
+    "--wash": "#f3e4e2"
+  },
+  "xhs": {
+    "--paper": "#fbf6f1",
+    "--ink": "#241512",
+    "--accent": "#a6322a",
+    "--accent-2": "#8e2b4f",
+    "--text-body": "#33201c",
+    "--text-secondary": "#8a6f66",
+    "--text-helper": "#8a6f66",
+    "--line": "#eadfd8",
+    "--grey-1": "#f3e4e2"
+  },
+  "palette": [
+    "#a6322a",
+    "#c0504d",
+    "#8e2b4f",
+    "#6e2a52",
+    "#d98e7a"
+  ]
+}

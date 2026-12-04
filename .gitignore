@@ -1,0 +1,20 @@
+# 依赖与产物
+node_modules/
+package-lock.json
+
+# 流水线产物
+out/
+
+# 内容成品（仓库里只保留 _template，成品是个人内容）
+content/*/
+!content/_template/
+
+# 设计稿（体积大，不随插件分发）
+design/
+
+# 系统与编辑器
+.DS_Store
+Thumbs.db
+*.log
+.vscode/
+.idea/

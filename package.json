@@ -1,0 +1,61 @@
+{
+  "name": "dsh-publish-pipeline",
+  "version": "1.0.0",
+  "description": "一期内容两个出口：Markdown 出公众号长文 HTML，JSON 出小红书 7 张 3:4 卡片，附体检。作为 DSH skill 安装，装完说一句「出一期」就能用。",
+  "type": "module",
+  "main": "index.js",
+  "exports": {
+    ".": "./index.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "icon": "./icon.svg",
+  "files": [
+    "index.js",
+    "cordis.patch.yml",
+    "build.mjs",
+    "render.mjs",
+    "check.mjs",
+    "doctor.mjs",
+    "new.mjs",
+    "lib",
+    "templates",
+    "scripts",
+    "content/_template",
+    "skills",
+    "locale/*.json",
+    "docs",
+    "icon.svg",
+    "README.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "dsh-plugin",
+    "deepseek-harness",
+    "dsh",
+    "skills",
+    "wechat",
+    "xiaohongshu",
+    "publishing",
+    "pipeline"
+  ],
+  "author": "Gin3601",
+  "license": "MIT",
+  "homepage": "https://github.com/Gin3601/Publish-ipeline",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Gin3601/Publish-ipeline.git"
+  },
+  "engines": {
+    "node": ">=20",
+    "dsh": ">=0.2.1-rc.5 <0.3.0"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "scripts": {
+    "doctor": "node doctor.mjs"
+  }
+}

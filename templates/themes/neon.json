@@ -1,0 +1,33 @@
+{
+  "id": "neon",
+  "name": "霓虹",
+  "desc": "近黑底 + 青到紫的渐变，速览用",
+  "wechat": {
+    "--paper": "#050507",
+    "--ink": "#ffffff",
+    "--body": "#dcdcdc",
+    "--muted": "#8a8a90",
+    "--accent": "#ff3d81",
+    "--accent-2": "#ffe83d",
+    "--hair": "#232327",
+    "--wash": "#101013"
+  },
+  "xhs": {
+    "--paper": "#050507",
+    "--ink": "#ffffff",
+    "--accent": "#ff3d81",
+    "--accent-2": "#ffe83d",
+    "--text-body": "#dcdcdc",
+    "--text-secondary": "#8a8a90",
+    "--text-helper": "#8a8a90",
+    "--line": "#232327",
+    "--grey-1": "#101013"
+  },
+  "palette": [
+    "#ff3d81",
+    "#ff8a3d",
+    "#ffe83d",
+    "#3dffb3",
+    "#00e5ff"
+  ]
+}

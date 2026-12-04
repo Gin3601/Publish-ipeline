@@ -1,0 +1,33 @@
+{
+  "id": "aurora",
+  "name": "伍元 · 紫蓝",
+  "desc": "取 5 元主色：紫 + 蓝，带渐变",
+  "wechat": {
+    "--paper": "#f8f4fa",
+    "--ink": "#1a0f22",
+    "--body": "#2e1f3a",
+    "--muted": "#857193",
+    "--accent": "#6c3483",
+    "--accent-2": "#8e5aa8",
+    "--hair": "#e7deee",
+    "--wash": "#efe7f7"
+  },
+  "xhs": {
+    "--paper": "#f8f4fa",
+    "--ink": "#1a0f22",
+    "--accent": "#6c3483",
+    "--accent-2": "#8e5aa8",
+    "--text-body": "#2e1f3a",
+    "--text-secondary": "#857193",
+    "--text-helper": "#857193",
+    "--line": "#e7deee",
+    "--grey-1": "#efe7f7"
+  },
+  "palette": [
+    "#6c3483",
+    "#2e5aac",
+    "#8e5aa8",
+    "#41206b",
+    "#9ab0e0"
+  ]
+}

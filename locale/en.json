@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Publish pipeline",
+    "description": "One issue, two outlets: Markdown to a WeChat article HTML, JSON to seven 3:4 Xiaohongshu cards, with a pre-publish check. Ask the agent to \"run an issue\" once installed.",
+    "detail": "docs/DETAIL.md"
+  }
+}

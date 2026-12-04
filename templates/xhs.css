@@ -1,0 +1,66 @@
+﻿/* ===== 任务作用域样式（仅本文件） ===== */
+:root{
+  --paper:#fafaf8; --ink:#0a0a0a; --accent:#002FA7;
+  --text-body:#1c1c1c; --text-secondary:#5a5a5a; --text-helper:#8a8a8a;
+  --line:#e4e4e0; --grey-1:#f1f1ee;
+}
+*{box-sizing:border-box; margin:0; padding:0;}
+body{background:#8f8f8f; font-family:'Noto Sans SC',Inter,'Microsoft YaHei',sans-serif;}
+.wrap{padding:40px; display:flex; flex-direction:column; gap:40px; align-items:flex-start;}
+
+.poster{width:1080px; height:1440px; background:var(--paper); color:var(--ink); position:relative; overflow:hidden; flex:none;}
+.poster .content{padding:96px 80px; height:100%; display:flex; flex-direction:column;}
+
+.x-kick{font-family:'JetBrains Mono',monospace; font-size:20px; font-weight:500; letter-spacing:.18em; text-transform:uppercase; color:var(--text-helper);}
+.x-meta{font-family:'JetBrains Mono',monospace; font-size:20px; font-weight:500; letter-spacing:.05em; color:var(--text-helper);}
+.x-num{font-weight:200; font-size:168px; line-height:.86; letter-spacing:-.045em; color:var(--accent);}
+.x-h1{font-size:96px; font-weight:300; line-height:1.06; letter-spacing:-.02em;}
+.x-h2{font-size:56px; font-weight:400; line-height:1.16; letter-spacing:-.01em;}
+.x-lead{font-size:32px; font-weight:400; line-height:1.55; color:var(--text-body);}
+.x-body{font-size:26px; font-weight:400; line-height:1.6; color:var(--text-body);}
+.x-small{font-size:22px; font-weight:500; line-height:1.55; color:var(--text-secondary);}
+
+.x-top{display:flex; justify-content:space-between; align-items:baseline; padding-bottom:18px; border-bottom:1px solid var(--line);}
+.x-rule{height:1px; background:var(--line);}
+.x-grow{flex:1;}
+.x-strip{display:flex; gap:40px; padding-top:20px; border-top:1px solid var(--line); font-family:'JetBrains Mono',monospace; font-size:20px; color:var(--text-helper);}
+.x-strip b{font-weight:500; color:var(--ink);}
+
+/* 19 格矩阵 */
+.x-matrix{display:grid; grid-template-columns:repeat(5, 96px); gap:28px; margin-top:56px;}
+.x-matrix span{width:96px; height:96px; border:1px solid var(--ink);}
+.x-matrix span.f{background:var(--accent); border-color:var(--accent);}
+.x-matrix-cap{margin-top:26px; font-family:'JetBrains Mono',monospace; font-size:20px; color:var(--text-helper); letter-spacing:.05em;}
+
+/* 卡片格 */
+.x-grid2{display:grid; grid-template-columns:1fr 1fr; gap:28px;}
+.x-cell{border:1px solid var(--line); padding:34px 30px; display:flex; flex-direction:column; gap:14px;}
+.x-cell .g{display:flex; align-items:baseline; gap:14px;}
+.x-cell .n{font-weight:200; font-size:64px; letter-spacing:-.03em; line-height:1;}
+.x-cell .t{font-size:26px; font-weight:500;}
+.x-cell .names{font-family:'JetBrains Mono',monospace; font-size:21px; line-height:1.8; color:var(--text-secondary); word-break:break-word;}
+.x-cell.hot{border-color:var(--accent);}
+.x-cell.hot .n,.x-cell.hot .t{color:var(--accent);}
+
+.x-code{background:var(--grey-1); padding:34px 32px; font-family:'JetBrains Mono',monospace; font-size:23px; line-height:1.9; color:#222; white-space:pre-wrap;}
+.x-code .k{color:var(--accent);}
+.x-code.sm{font-size:22px; line-height:1.95;}
+
+.x-ledger{display:flex; flex-direction:column;}
+.x-row{display:grid; grid-template-columns:220px 1fr; gap:28px; padding:40px 0; border-top:1px solid var(--line); align-items:start;}
+.x-row .lb{font-family:'JetBrains Mono',monospace; font-size:21px; color:var(--text-helper); letter-spacing:.03em; padding-top:4px;}
+.x-row .tx{font-size:26px; line-height:1.55;}
+.x-row .tx code{font-family:'JetBrains Mono',monospace; font-size:22px; display:block; line-height:1.9;}
+
+.x-kpi .r{display:flex; align-items:baseline; justify-content:space-between; padding:28px 0; border-top:1px solid var(--line);}
+.x-kpi .v{font-weight:200; font-size:104px; line-height:.95; letter-spacing:-.035em;}
+.x-kpi .l{font-family:'JetBrains Mono',monospace; font-size:20px; color:var(--text-helper); text-align:right; max-width:360px; line-height:1.5;}
+
+.x-notes{display:grid; grid-template-columns:repeat(3, 1fr); gap:26px;}
+.x-note{border-top:2px solid var(--accent); padding-top:20px;}
+.x-note .h{font-size:26px; font-weight:500; margin-bottom:10px;}
+.x-note .b{font-size:22px; line-height:1.6; color:var(--text-secondary);}
+
+.x-accentbar{background:var(--accent); color:#fff; padding:34px 36px; display:flex; justify-content:space-between; align-items:center;}
+.x-accentbar .a{font-family:'JetBrains Mono',monospace; font-size:26px; letter-spacing:.04em;}
+.x-accentbar .b{font-family:'JetBrains Mono',monospace; font-size:20px; opacity:.8;}

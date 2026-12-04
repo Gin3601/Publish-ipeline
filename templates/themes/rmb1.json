@@ -1,0 +1,33 @@
+{
+  "id": "rmb1",
+  "name": "壹元 · 黄绿金",
+  "desc": "取 1 元主色：橄榄黄绿 + 米白",
+  "wechat": {
+    "--paper": "#f7f8ec",
+    "--ink": "#1a1d0b",
+    "--body": "#2f3317",
+    "--muted": "#7e855a",
+    "--accent": "#66761a",
+    "--accent-2": "#b7a03a",
+    "--hair": "#e4e7ce",
+    "--wash": "#eef0d6"
+  },
+  "xhs": {
+    "--paper": "#f7f8ec",
+    "--ink": "#1a1d0b",
+    "--accent": "#66761a",
+    "--accent-2": "#b7a03a",
+    "--text-body": "#2f3317",
+    "--text-secondary": "#7e855a",
+    "--text-helper": "#7e855a",
+    "--line": "#e4e7ce",
+    "--grey-1": "#eef0d6"
+  },
+  "palette": [
+    "#66761a",
+    "#9a7b25",
+    "#b7a03a",
+    "#4c5a12",
+    "#cbb86a"
+  ]
+}

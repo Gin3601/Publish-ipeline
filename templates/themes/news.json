@@ -1,0 +1,33 @@
+{
+  "id": "news",
+  "name": "贰拾 · 棕金",
+  "desc": "取 20 元主色：棕金 + 米纸",
+  "wechat": {
+    "--paper": "#faf5ea",
+    "--ink": "#1f1608",
+    "--body": "#33270f",
+    "--muted": "#8a7a54",
+    "--accent": "#9c5f0a",
+    "--accent-2": "#d9a94e",
+    "--hair": "#e9dec6",
+    "--wash": "#f6ead6"
+  },
+  "xhs": {
+    "--paper": "#faf5ea",
+    "--ink": "#1f1608",
+    "--accent": "#9c5f0a",
+    "--accent-2": "#d9a94e",
+    "--text-body": "#33270f",
+    "--text-secondary": "#8a7a54",
+    "--text-helper": "#8a7a54",
+    "--line": "#e9dec6",
+    "--grey-1": "#f6ead6"
+  },
+  "palette": [
+    "#9c5f0a",
+    "#c08a2e",
+    "#d9a94e",
+    "#7a4a12",
+    "#e0c48a"
+  ]
+}
