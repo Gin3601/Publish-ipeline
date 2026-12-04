@@ -32,6 +32,12 @@ dsh plugin --profile desktop add ./Publish-ipeline
 
 > 左侧栏图标由 `client.js` 注册（`sidebar.panellist` + `main`），面板页面由 `index.js` 挂在 `/publish-pipeline/`。
 > 只装 CLI、不装插件时没有图标——那是预期行为。
+>
+> **`exports` 必须保留 `"./package.json": "./package.json"`。** DSH 的客户端扫描用
+> `createRequire(profileBase).resolve('<包名>/package.json')` 找包清单；`exports` 里缺这一行时
+> Node 抛 `ERR_PACKAGE_PATH_NOT_EXPORTED`，宿主把异常吞掉后判定「不是客户端包」——
+> 结果是左侧栏图标静默消失、`__DSH_BOOT__` 里没有这个条目、日志里一个字都没有。
+> 改 `exports` 时别删它。
 
 ## 左侧栏面板
 
