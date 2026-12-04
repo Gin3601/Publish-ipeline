@@ -1,17 +1,19 @@
 {
   "name": "dsh-publish-pipeline",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "一期内容两个出口：Markdown 出公众号长文 HTML，JSON 出小红书 7 张 3:4 卡片，附体检。作为 DSH skill 安装，装完说一句「出一期」就能用。",
   "type": "module",
   "main": "index.js",
   "exports": {
     ".": "./index.js",
+    "./client": "./client.js",
     "./locale/*.json": "./locale/*.json",
     "./icon": "./icon.svg"
   },
   "icon": "./icon.svg",
   "files": [
     "index.js",
+    "client.js",
     "cordis.patch.yml",
     "build.mjs",
     "render.mjs",
@@ -53,6 +55,11 @@
   "dsh": {
     "bundle": {
       "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": []
     }
   },
   "scripts": {

@@ -2,7 +2,7 @@
 
 一期内容，两个出口：**公众号长文 HTML** + **小红书 7 张 3:4 卡片**。改内容不改版式，每期 15–25 分钟。
 
-这是 [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) 插件（bundle），随包分发一个 skill。装好之后，对 agent 说一句「出一期」就能跑完整条流水线。
+这是 [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) 插件（bundle）。装好之后，**左侧栏会出现一个「发布流水线」图标**：点开是选期、出稿、预览公众号和卡片的操作面板；同时也随包分发一个 skill，对 agent 说一句「出一期」就能跑完整条流水线。
 
 ## 为什么做这个
 
@@ -28,7 +28,22 @@ git clone https://github.com/Gin3601/Publish-ipeline.git
 dsh plugin --profile desktop add ./Publish-ipeline
 ```
 
-装完在 DSH 技能目录里会出现 `publish-pipeline`。
+装完在 DSH 技能目录里会出现 `publish-pipeline`，左侧栏多一个「发布流水线」图标。
+
+> 左侧栏图标由 `client.js` 注册（`sidebar.panellist` + `main`），面板页面由 `index.js` 挂在 `/publish-pipeline/`。
+> 只装 CLI、不装插件时没有图标——那是预期行为。
+
+## 左侧栏面板
+
+点左侧栏的「发布流水线」：
+
+- 左边列出 `content/` 下的每一期（带「公众号 ✓ / 卡片 7」状态）
+- **出稿 + 体检**：按顺序跑 `build.mjs` → `render.mjs` → `check.mjs`，日志直接显示在下面
+- **公众号预览**：直接打开 `out/<slug>/wechat.html`
+- **卡片**：平铺 `out/<slug>/xhs/*.png`
+- **新建一期**：等价于 `node new.mjs <slug>`
+
+面板和 agent 跑的是同一套脚本，所以两边结果一致。想改面板本身只改 `lib/panel.html`，刷新页面即可，不用重载插件。
 
 ## 用法
 
