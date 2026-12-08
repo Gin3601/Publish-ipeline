@@ -1,0 +1,98 @@
+[
+  {
+    "id": "default",
+    "name": "系统黑体",
+    "desc": "微软雅黑 / 苹方。公众号最稳，不挑设备",
+    "art": false,
+    "title": "\"Inter\", \"Segoe UI\", \"Noto Sans SC\", \"Microsoft YaHei\", system-ui, sans-serif",
+    "body": "\"Inter\", \"Segoe UI\", \"Noto Sans SC\", \"Microsoft YaHei\", system-ui, sans-serif"
+  },
+  {
+    "id": "song",
+    "name": "宋体",
+    "desc": "书籍正文感，长文耐读",
+    "art": false,
+    "title": "\"Source Han Serif SC\", \"Noto Serif SC\", \"Songti SC\", SimSun, \"宋体\", serif",
+    "body": "\"Source Han Serif SC\", \"Noto Serif SC\", \"Songti SC\", SimSun, \"宋体\", serif"
+  },
+  {
+    "id": "kai",
+    "name": "楷体",
+    "desc": "手写味，适合叙事和随笔",
+    "art": false,
+    "title": "\"Kaiti SC\", KaiTi, STKaiti, \"楷体\", serif",
+    "body": "\"Kaiti SC\", KaiTi, STKaiti, \"楷体\", serif"
+  },
+  {
+    "id": "fangsong",
+    "name": "仿宋",
+    "desc": "公文感，克制、偏冷",
+    "art": false,
+    "title": "FangSong, STFangsong, \"仿宋\", \"Songti SC\", serif",
+    "body": "FangSong, STFangsong, \"仿宋\", \"Songti SC\", serif"
+  },
+  {
+    "id": "youyuan",
+    "name": "幼圆",
+    "desc": "圆头、轻松，适合生活方式内容",
+    "art": false,
+    "title": "YouYuan, \"幼圆\", \"Yuanti SC\", \"Microsoft YaHei\", sans-serif",
+    "body": "YouYuan, \"幼圆\", \"Yuanti SC\", \"Microsoft YaHei\", sans-serif"
+  },
+  {
+    "id": "xingkai",
+    "name": "行楷",
+    "desc": "艺术字 · 标题专用，公众号里会按读者设备回退",
+    "art": true,
+    "title": "STXingkai, \"华文行楷\", \"Xingkai SC\", STKaiti, KaiTi, \"楷体\", serif",
+    "body": "\"Inter\", \"Segoe UI\", \"Noto Sans SC\", \"Microsoft YaHei\", system-ui, sans-serif"
+  },
+  {
+    "id": "lishu",
+    "name": "隶书",
+    "desc": "艺术字 · 标题专用，横扁带波磔",
+    "art": true,
+    "title": "LiSu, STLiti, \"华文隶书\", \"Libian SC\", SimSun, serif",
+    "body": "\"Inter\", \"Segoe UI\", \"Noto Sans SC\", \"Microsoft YaHei\", system-ui, sans-serif"
+  },
+  {
+    "id": "xinwei",
+    "name": "新魏",
+    "desc": "艺术字 · 标题专用，魏碑骨架",
+    "art": true,
+    "title": "\"STNewWei\", \"华文新魏\", STKaiti, KaiTi, \"楷体\", serif",
+    "body": "\"Inter\", \"Segoe UI\", \"Noto Sans SC\", \"Microsoft YaHei\", system-ui, sans-serif"
+  },
+  {
+    "id": "shuti",
+    "name": "舒体",
+    "desc": "艺术字 · 标题专用，圆润带笔锋",
+    "art": true,
+    "title": "\"FZShuTi\", \"方正舒体\", STXingkai, \"华文行楷\", KaiTi, serif",
+    "body": "\"Inter\", \"Segoe UI\", \"Noto Sans SC\", \"Microsoft YaHei\", system-ui, sans-serif"
+  },
+  {
+    "id": "yaoti",
+    "name": "姚体",
+    "desc": "艺术字 · 标题专用，细长清瘦",
+    "art": true,
+    "title": "\"FZYaoTi\", \"方正姚体\", \"Source Han Serif SC\", SimSun, serif",
+    "body": "\"Inter\", \"Segoe UI\", \"Noto Sans SC\", \"Microsoft YaHei\", system-ui, sans-serif"
+  },
+  {
+    "id": "hupo",
+    "name": "琥珀",
+    "desc": "艺术字 · 超粗，只适合封面大标题",
+    "art": true,
+    "title": "\"STHupo\", \"华文琥珀\", \"Microsoft YaHei\", sans-serif",
+    "body": "\"Inter\", \"Segoe UI\", \"Noto Sans SC\", \"Microsoft YaHei\", system-ui, sans-serif"
+  },
+  {
+    "id": "caiyun",
+    "name": "彩云",
+    "desc": "艺术字 · 空心描边，只适合封面大标题",
+    "art": true,
+    "title": "\"STCaiyun\", \"华文彩云\", \"Microsoft YaHei\", sans-serif",
+    "body": "\"Inter\", \"Segoe UI\", \"Noto Sans SC\", \"Microsoft YaHei\", system-ui, sans-serif"
+  }
+]

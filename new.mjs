@@ -8,13 +8,15 @@ const slug = args.find(a => !a.startsWith('--'))
 const type = (args.find(a => a.startsWith('--type=')) || '--type=deep').split('=')[1]
 const TPL = type === 'analysis' ? '_analysis-template' : '_template'
 const theme = (args.find(a => a.startsWith('--theme=')) || '').split('=')[1] || ''
+const font = (args.find(a => a.startsWith('--font=')) || '--font=default').split('=')[1] || 'default'
 if (!['deep', 'analysis'].includes(type)) { console.error('--type 只能是 deep 或 analysis'); process.exit(1) }
 if (!slug) { console.error('用法：node new.mjs <slug>   例：node new.mjs 2026-12-01-openai'); process.exit(1) }
 const dir = join(ROOT, 'content', slug)
 if (existsSync(dir)) { console.error(`已存在：content/${slug}`); process.exit(1) }
 
 mkdirSync(join(dir, 'figs'), { recursive: true })
-if (theme) writeFileSync(join(dir, 'theme.txt'), theme + '\n', 'utf8')
+writeFileSync(join(dir, 'theme.txt'), (theme || 'su') + '\n', 'utf8')
+writeFileSync(join(dir, 'font.txt'), font + '\n', 'utf8')
 cpSync(join(ROOT, `content`, TPL, 'issue.md'), join(dir, 'issue.md'))
 cpSync(join(ROOT, `content`, TPL, 'xhs.json'), join(dir, 'xhs.json'))
 cpSync(join(ROOT, `content`, TPL, 'figs'), join(dir, 'figs'), { recursive: true })

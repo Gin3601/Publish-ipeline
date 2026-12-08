@@ -45,11 +45,17 @@ dsh plugin --profile desktop add ./Publish-ipeline
 
 - 左边列出 `content/` 下的每一期（带「公众号 ✓ / 卡片 7」状态）
 - **出稿 + 体检**：按顺序跑 `build.mjs` → `render.mjs` → `check.mjs`，日志直接显示在下面
-- **公众号预览**：直接打开 `out/<slug>/wechat.html`
-- **卡片**：平铺 `out/<slug>/xhs/*.png`
 - **新建一期**：等价于 `node new.mjs <slug>`
+- 下面一排 tab：**公众号预览**（`out/<slug>/wechat.html`）、**卡片**（平铺 `out/<slug>/xhs/*.png`）、**逐段编辑**
+- **主题 / 字体**：一行两个下拉。主题来自 `templates/themes/`，字体来自 `templates/fonts/`（含行楷、隶书、琥珀等艺术字，只作用标题）
+- **逐段编辑**：一整页纸的富文本编辑器，工具栏只有排版动作，写字区所见即所得——
+  - 选中文字点 B / I / U / S / 高亮，写回的就是 `issue.md` 的行内标记
+  - 段落下拉切换正文 / 小节 / 列表 / 提示 / 大字
+  - 每段右上角悬停出现上移、下移、删除
+  - 标尺标出纸张的左右页边距（56px）
+  - **保存并重排**：写回 `issue.md` 后自动跑 `build.mjs --target=wechat`
 
-面板和 agent 跑的是同一套脚本，所以两边结果一致。想改面板本身只改 `lib/panel.html`，刷新页面即可，不用重载插件。
+面板和 agent 跑的是同一套脚本，所以两边结果一致。想改面板本身只改 `lib/panel.html`，刷新页面即可；改 `lib/routes.js`（新增接口）才需要重载插件。
 
 ## 用法
 

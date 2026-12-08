@@ -58,6 +58,60 @@
   section { display: flex; flex-direction: column; min-width: 0; min-height: 0; }
   .bar { display: flex; gap: 8px; align-items: center; padding: 10px 16px; border-bottom: 1px solid var(--hair); flex-wrap: wrap; }
   .bar .slug { font: 12px/1.4 var(--mono); color: var(--muted); margin-right: auto; }
+  .themes { display: flex; align-items: center; gap: 6px; padding: 8px 16px; border-bottom: 1px solid var(--hair); flex-wrap: wrap; }
+  .themes .label { font-size: 11px; font-weight: 600; color: var(--muted); }
+  .theme { display: inline-flex; align-items: center; gap: 5px; border: 1px solid var(--hair); border-radius: 999px; padding: 3px 9px; font-size: 11px; font-weight: 600; color: var(--ink); background: #fff; }
+  .theme .dot { width: 13px; height: 13px; border-radius: 50%; border: 1px solid rgba(0,0,0,.08); }
+  .theme.active { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+  /* 一行：主题 / 字体 */
+  .setrow { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding: 7px 16px; border-bottom: 1px solid var(--hair); background: #fcfcfb; }
+  .setrow label { display: inline-flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 600; color: var(--muted); }
+  .setrow select { height: 26px; padding: 0 6px; font: 12px/1.4 var(--sans); color: var(--ink); background: #fff; border: 1px solid var(--hair); border-radius: 7px; }
+  .setrow .hint { margin-left: auto; font-size: 11px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 46%; }
+  /* tab */
+  .tabs { display: flex; gap: 2px; padding: 6px 12px; border-bottom: 1px solid var(--hair); background: #fcfcfb; }
+  .tabs button { border: 0; background: transparent; padding: 4px 10px; border-radius: 7px; font: 600 12px/1.6 var(--sans); color: var(--muted); cursor: pointer; }
+  .tabs button.active { background: #1d1f24; color: #fff; }
+  /* 编辑：工具栏 + 标尺 + 纸张 */
+  .rte { position: sticky; top: 0; z-index: 5; display: flex; flex-wrap: wrap; align-items: center; gap: 2px; padding: 6px 10px; border-bottom: 1px solid var(--hair); background: #fff; border-radius: 10px 10px 0 0; }
+  .rte button { height: 26px; min-width: 26px; display: inline-flex; align-items: center; justify-content: center; gap: 4px; padding: 0 6px; border: 1px solid transparent; border-radius: 6px; background: transparent; font: 600 12px/1 var(--sans); color: var(--ink); cursor: pointer; }
+  .rte button:hover { background: #f1f1ef; }
+  .rte button.on { background: #1d1f24; color: #fff; }
+  .rte .sep { width: 1px; height: 16px; background: var(--hair); margin: 0 4px; }
+  .rte select { height: 26px; border: 1px solid var(--hair); border-radius: 6px; background: #fff; font: 12px var(--sans); color: var(--ink); padding: 0 4px; }
+  .ruler { width: 860px; max-width: 100%; height: 24px; margin: 12px auto 0; position: relative; border: 1px solid var(--hair); border-radius: 6px; background: #f3f3f1; overflow: hidden; }
+  .ruler .paper { position: absolute; top: 0; bottom: 0; left: 56px; right: 56px; background: #fff; }
+  .ruler .t10 { position: absolute; left: 0; right: 0; bottom: 0; height: 4px; background: repeating-linear-gradient(to right, #ccd1d8 0 1px, transparent 1px 10px); }
+  .ruler .t100 { position: absolute; left: 0; right: 0; bottom: 0; height: 10px; background: repeating-linear-gradient(to right, #98a0ab 0 1px, transparent 1px 100px); }
+  .ruler .pad { position: absolute; top: 0; bottom: 0; width: 1px; background: #9aa0a8; }
+  .ruler .num { position: absolute; top: 0; font: 9px/24px var(--mono); color: var(--muted); }
+  .doc { width: 860px; max-width: 100%; margin: 12px auto 28px; background: #fff; border: 1px solid var(--hair); border-radius: 10px; box-shadow: 0 1px 3px rgba(0,0,0,.04); }
+  .doc .head { padding: 40px 56px 24px; }
+  .doc .head input, .doc .head textarea { width: 100%; border: 0; background: transparent; padding: 0; outline: none; color: var(--ink); font-family: var(--sans); }
+  .doc .head .title { font-size: 26px; font-weight: 700; line-height: 1.35; }
+  .doc .head .lede { margin-top: 10px; font-size: 14px; line-height: 1.9; color: var(--muted); resize: none; }
+  .doc .head .hr { margin-top: 28px; height: 1px; background: #edecea; }
+  .doc .body { padding: 0 56px 40px; }
+  .seg { position: relative; }
+  .seg + .seg { margin-top: 14px; }
+  .seg.h { margin-top: 34px; }
+  .seg .ops { position: absolute; top: -6px; right: 0; display: flex; gap: 2px; padding: 2px 4px; border-radius: 6px; background: #fff; box-shadow: 0 0 0 1px var(--hair); opacity: 0; transition: opacity .12s; }
+  .seg:hover .ops, .seg:focus-within .ops { opacity: 1; }
+  .seg .ops button { border: 0; background: transparent; color: var(--muted); cursor: pointer; padding: 1px 4px; border-radius: 4px; font: 11px var(--sans); }
+  .seg .ops button:hover { background: #f1f1ef; color: var(--ink); }
+  .p { outline: none; font: 15px/1.95 var(--sans); color: #2c2c2e; min-height: 22px; }
+  .p:empty::before { content: '写点什么…'; color: #c9c9c6; }
+  .p.heading { font-size: 21px; line-height: 1.5; color: var(--ink); }
+  .p.big { font-size: 17px; line-height: 1.75; color: var(--ink); border-left: 3px solid var(--hair); padding-left: 14px; }
+  .p.note { font-size: 14px; line-height: 1.8; background: #f7f7f5; border-left: 2px solid #b9b8b2; padding: 10px 14px; border-radius: 0 6px 6px 0; }
+  .p .li { position: relative; padding-left: 16px; }
+  .p .li::before { content: '•'; position: absolute; left: 2px; color: var(--muted); }
+  .p code { background: #f1f1ef; padding: 1px 4px; border-radius: 3px; font: 12.5px var(--mono); }
+  .p mark { background: #fff2a8; }
+  .p u { text-decoration: underline; text-underline-offset: 3px; }
+  .p s { opacity: .75; }
+  .p sup, .p sub { font-size: .72em; line-height: 0; }
+  .p a { color: #1f5fa9; }
   .stage { flex: 1 1 auto; overflow: auto; padding: 16px; }
   .stage iframe { width: 100%; height: 100%; border: 0; background: #fff; border-radius: 10px; }
   .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
@@ -85,10 +139,18 @@
   <section>
     <div class="bar">
       <span class="slug" id="current">没有选中一期</span>
-      <button id="btnWechat" disabled>公众号预览</button>
-      <button id="btnCards" disabled>卡片</button>
       <button id="btnPublish" class="primary" disabled>出稿 + 体检</button>
       <button id="btnNew" title="建 content/<slug>/ 目录">新建一期</button>
+    </div>
+    <div class="tabs" id="tabs" hidden>
+      <button type="button" data-tab="wechat" class="active">公众号预览</button>
+      <button type="button" data-tab="cards">卡片</button>
+      <button type="button" data-tab="edit">逐段编辑</button>
+    </div>
+    <div class="setrow" id="setrow" hidden>
+      <label>主题 <select id="selTheme"></select></label>
+      <label>字体 <select id="selFont"></select></label>
+      <span class="hint" id="setHint"></span>
     </div>
     <div class="stage" id="stage">
       <p class="hint">
@@ -105,6 +167,10 @@ const API = '/publish-pipeline/api';
 const el = id => document.getElementById(id);
 let state = { root: '', issues: [] };
 let slug = null;
+let themes = []; let currentTheme = '';
+let fonts = []; let currentFont = '';
+let tab = 'wechat';
+let docState = null;
 
 function logOpen(open) { el('log').classList.toggle('open', open); }
 function log(text) { el('logText').textContent = text || ''; logOpen(Boolean(text)); }
@@ -123,7 +189,17 @@ function render() {
   if (!state.issues.length) {
     const d = document.createElement('div');
     d.className = 'empty';
-    d.textContent = 'content/ 下还没有一期，点右上「新建一期」。';
+    const root = state.root || '';
+    /* 插件自带一份脚本，但内容在旁边的 publish-pipeline 仓库里。
+       旧版 routes.js 会指向插件自身（content/ 只有模板），表现为「左侧空、主题字体也没得选」。 */
+    const selfHosted = /dsh-publish-pipeline[\\/]?$/i.test(root);
+    d.textContent = 'content/ 下还没有一期。' + (root ? ' 当前读取：' + root : '');
+    if (selfHosted) {
+      const tip = document.createElement('div');
+      tip.style.cssText = 'margin-top:8px;color:#b45309;line-height:1.6';
+      tip.textContent = '⚠ 路径指向插件自带的空目录。重启 DSH 让新的 lib/routes.js 生效，或用 PUBLISH_PIPELINE_ROOT 指向真正的 content/ 目录。';
+      d.append(tip);
+    }
     list.append(d);
   }
   for (const issue of state.issues) {
@@ -140,16 +216,17 @@ function render() {
     list.append(b);
   }
   const has = Boolean(slug);
-  el('btnWechat').disabled = !has;
-  el('btnCards').disabled = !has;
+  el('tabs').hidden = !has;
   el('btnPublish').disabled = !has;
   el('current').textContent = slug || '没有选中一期';
 }
 
 function select(next) {
   slug = next;
+  docState = null;
   render();
-  showWechat();
+  setTab('wechat');
+  loadSettings();
 }
 
 function showWechat() {
@@ -185,12 +262,563 @@ function showCards() {
   el('stage').append(wrap);
 }
 
+/* ---------- 主题 / 字体：一行两个下拉 ---------- */
+function renderSettings() {
+  const row = el('setrow');
+  if (!slug) { row.hidden = true; return; }
+  row.hidden = false;
+
+  const selTheme = el('selTheme');
+  selTheme.textContent = '';
+  for (const t of themes) {
+    const o = document.createElement('option');
+    o.value = t.id;
+    o.textContent = t.name;
+    selTheme.append(o);
+  }
+  selTheme.value = currentTheme;
+
+  const selFont = el('selFont');
+  selFont.textContent = '';
+  const groups = [
+    ['常规', fonts.filter(f => !f.art)],
+    ['艺术字（只作用标题）', fonts.filter(f => f.art)],
+  ];
+  for (const [label, list] of groups) {
+    if (!list.length) continue;
+    const g = document.createElement('optgroup');
+    g.label = label;
+    for (const f of list) {
+      const o = document.createElement('option');
+      o.value = f.id;
+      o.textContent = f.name;
+      o.style.fontFamily = f.title;
+      g.append(o);
+    }
+    selFont.append(g);
+  }
+  selFont.value = currentFont;
+
+  const theme = themes.find(t => t.id === currentTheme);
+  const font = fonts.find(f => f.id === currentFont);
+  el('setHint').textContent = font && font.art
+    ? '艺术字只作用标题；公众号里按读者设备回退'
+    : (theme && theme.desc) || (font && font.desc) || '';
+}
+
+async function loadSettings() {
+  if (!slug) {
+    themes = []; fonts = []; currentTheme = ''; currentFont = '';
+    renderSettings();
+    return;
+  }
+  try {
+    const [t, f] = await Promise.all([
+      get(API + '/themes?slug=' + encodeURIComponent(slug)),
+      get(API + '/fonts?slug=' + encodeURIComponent(slug)),
+    ]);
+    themes = (t && t.ok && t.themes) || [];
+    currentTheme = (t && t.ok && t.current) || 'su';
+    fonts = (f && f.ok && f.fonts) || [];
+    currentFont = (f && f.ok && f.current) || 'default';
+  } catch {
+    themes = []; fonts = []; currentTheme = ''; currentFont = '';
+  }
+  renderSettings();
+}
+
+async function applyTheme(id) {
+  if (!slug || id === currentTheme) return;
+  el('setrow').style.opacity = '.6';
+  try {
+    const data = await get(API + '/theme', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ slug, theme: id }),
+    });
+    log((data.ok ? '✅ ' : '❌ ') + (data.message || ''));
+    if (data.ok) {
+      currentTheme = id;
+      renderSettings();
+      if (tab === 'wechat') showWechat();
+    }
+  } catch (e) {
+    log('换主题失败：' + e.message);
+  } finally {
+    el('setrow').style.opacity = '';
+  }
+}
+
+async function applyFont(id) {
+  if (!slug || id === currentFont) return;
+  el('setrow').style.opacity = '.6';
+  try {
+    const data = await get(API + '/font', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ slug, font: id }),
+    });
+    log((data.ok ? '✅ ' : '❌ ') + (data.message || ''));
+    if (data.ok) {
+      currentFont = id;
+      renderSettings();
+      if (tab === 'wechat') showWechat();
+    }
+  } catch (e) {
+    log('换字体失败：' + e.message);
+  } finally {
+    el('setrow').style.opacity = '';
+  }
+}
+
+/* ---------- tab ---------- */
+function setTab(next) {
+  tab = next;
+  for (const b of el('tabs').querySelectorAll('button')) {
+    b.classList.toggle('active', b.dataset.tab === next);
+  }
+  if (next === 'wechat') showWechat();
+  else if (next === 'cards') showCards();
+  else showEditor();
+}
+
+/* ---------- 行内标记 ⇄ 富文本（与 publish-pipeline/lib/wechat.mjs 同一套语法） ---------- */
+const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+const COLOR_RE = /^#[0-9a-fA-F]{3,8}$/;
+
+function mdToHtml(text) {
+  const codes = [];
+  let out = esc(text).replace(/`([^`]+)`/g, (_, c) => '\u0000' + (codes.push(c) - 1) + '\u0000');
+  out = out
+    .replace(/\*\*([^*\n]+)\*\*/g, '<strong>$1</strong>')
+    .replace(/_([^_\n]+)_/g, '<em>$1</em>')
+    .replace(/(^|[^*])\*([^*\n]+)\*(?!\*)/g, '$1<em>$2</em>')
+    .replace(/~~([^~\n]+)~~/g, '<s>$1</s>')
+    .replace(/\+\+([^+\n]+)\+\+/g, '<u>$1</u>')
+    .replace(/==([^=\n]+)==/g, '<mark>$1</mark>')
+    .replace(/\^([^\^\n]+)\^/g, '<sup>$1</sup>')
+    .replace(/~([^~\n]+)~/g, '<sub>$1</sub>')
+    .replace(/\{c:(#[0-9a-fA-F]{3,8})\|([^}\n]+)\}/g, (m, c, t) =>
+      COLOR_RE.test(c) ? '<span style="color:' + c + '">' + t + '</span>' : m)
+    .replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>');
+  out = out.replace(/\u0000(\d+)\u0000/g, (_, i) => '<code>' + codes[+i] + '</code>');
+  return out.replace(/\n/g, '<br>');
+}
+
+function toHex(value) {
+  const raw = String(value || '').trim();
+  if (COLOR_RE.test(raw)) return raw.toLowerCase();
+  const m = /^rgba?\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)/i.exec(raw);
+  if (!m) return '';
+  const h = n => Number(n).toString(16).padStart(2, '0');
+  return '#' + h(m[1]) + h(m[2]) + h(m[3]);
+}
+
+function colorOf(node) {
+  for (const raw of [node.style && node.style.color, node.getAttribute('color')]) {
+    if (!raw) continue;
+    const hex = toHex(raw);
+    if (COLOR_RE.test(hex) && hex !== '#000000') return hex;
+  }
+  return '';
+}
+
+function highlightOf(node) {
+  const hex = toHex(node.style && node.style.backgroundColor);
+  if (!COLOR_RE.test(hex) || hex === '#ffffff') return '';
+  return hex;
+}
+
+function wrapMark(token, inner) {
+  return inner.trim() ? token + inner + token : inner;
+}
+
+const INLINE_TAGS = ['span', 'font', 'b', 'strong', 'em', 'i', 'u', 's', 'strike', 'del', 'mark', 'sup', 'sub'];
+
+function serialize(node) {
+  if (node.nodeType === 3) return (node.textContent || '').replace(/\u00a0/g, ' ');
+  if (node.nodeType !== 1) return '';
+  const tag = node.tagName.toLowerCase();
+  if (tag === 'br') return '\n';
+  const inner = Array.from(node.childNodes).map(serialize).join('');
+  if (tag === 'div' || tag === 'p') return inner + '\n';
+
+  let out;
+  switch (tag) {
+    case 'strong': case 'b': out = wrapMark('**', inner); break;
+    case 'em': case 'i': out = wrapMark('_', inner); break;
+    case 'u': out = wrapMark('++', inner); break;
+    case 's': case 'strike': case 'del': out = wrapMark('~~', inner); break;
+    case 'mark': out = wrapMark('==', inner); break;
+    case 'sup': out = wrapMark('^', inner); break;
+    case 'sub': out = wrapMark('~', inner); break;
+    case 'code': return inner ? '`' + inner + '`' : inner;
+    case 'a': return '[' + inner + '](' + (node.getAttribute('href') || '') + ')';
+    default: out = inner;
+  }
+
+  if (INLINE_TAGS.includes(tag)) {
+    const hl = highlightOf(node);
+    if (hl) out = wrapMark('==', out);
+    const color = colorOf(node);
+    if (color) out = '{c:' + color + '|' + out + '}';
+  }
+  return out;
+}
+
+function htmlToMd(root) {
+  if (!root) return '';
+  return Array.from(root.childNodes).map(serialize).join('')
+    .replace(/\u00a0/g, ' ')
+    .replace(/[ \t]+\n/g, '\n')
+    .replace(/\n{3,}/g, '\n\n')
+    .trim();
+}
+
+function bodyOf(kind, text) {
+  const value = String(text || '').trim();
+  if (kind === 'heading') return value.replace(/^##\s+/, '');
+  if (kind === 'note') return value.replace(/^:::note\s*/, '');
+  if (kind === 'big') return value.replace(/^:::big\s*/, '');
+  if (kind === 'list') return value.split('\n').map(line => line.replace(/^[-*]\s+/, '')).join('\n');
+  return value;
+}
+
+function withPrefix(kind, body) {
+  const value = String(body || '').trim();
+  if (!value) {
+    if (kind === 'heading') return '## ';
+    if (kind === 'note') return ':::note ';
+    if (kind === 'big') return ':::big ';
+    return '';
+  }
+  if (kind === 'heading') return '## ' + value;
+  if (kind === 'note') return ':::note ' + value.replace(/\n/g, ' ');
+  if (kind === 'big') return ':::big ' + value.replace(/\n/g, ' ');
+  if (kind === 'list') {
+    return value.split('\n').map(line => line.trim()).filter(Boolean).map(line => '- ' + line).join('\n');
+  }
+  return value;
+}
+
+const KIND_LABEL = { para: '正文', heading: '小节', list: '列表', note: '提示', big: '大字', code: '代码', fig: '插图' };
+
+/* ---------- 逐段编辑：Word 式一页纸 ---------- */
+let editingEl = null;
+
+function makeRuler() {
+  const d = document.createElement('div');
+  d.className = 'ruler';
+  d.setAttribute('aria-hidden', 'true');
+  const paper = document.createElement('div'); paper.className = 'paper'; d.append(paper);
+  const t10 = document.createElement('div'); t10.className = 't10'; d.append(t10);
+  const t100 = document.createElement('div'); t100.className = 't100'; d.append(t100);
+  for (const x of [56, 804]) {
+    const p = document.createElement('div');
+    p.className = 'pad';
+    p.style.left = x + 'px';
+    d.append(p);
+  }
+  for (let px = 0; px <= 800; px += 100) {
+    const n = document.createElement('div');
+    n.className = 'num';
+    n.style.left = (px + 3) + 'px';
+    n.textContent = String(px / 100);
+    d.append(n);
+  }
+  return d;
+}
+
+function makeToolbar() {
+  const bar = document.createElement('div');
+  bar.className = 'rte';
+
+  const button = (label, title, onClick) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.title = title;
+    b.textContent = label;
+    b.onmousedown = event => event.preventDefault();  // 别抢走编辑区的选区
+    b.onclick = onClick;
+    return b;
+  };
+  const sep = () => {
+    const s = document.createElement('span');
+    s.className = 'sep';
+    return s;
+  };
+  const exec = (cmd, value) => () => {
+    if (!editingEl) return;
+    editingEl.focus();
+    document.execCommand(cmd, false, value);
+    syncSeg(editingEl);
+  };
+
+  bar.append(
+    button('B', '加粗', exec('bold')),
+    button('I', '斜体', exec('italic')),
+    button('U', '下划线', exec('underline')),
+    button('S', '删除线', exec('strikeThrough')),
+    sep(),
+    button('X²', '上标', exec('superscript')),
+    button('X₂', '下标', exec('subscript')),
+    button('高亮', '高亮', exec('hiliteColor', '#fff2a8')),
+    button('清除', '清除格式', exec('removeFormat')),
+    sep(),
+  );
+
+  const kind = document.createElement('select');
+  kind.title = '这一段是什么';
+  for (const k of ['para', 'heading', 'list', 'note', 'big']) {
+    const o = document.createElement('option');
+    o.value = k;
+    o.textContent = KIND_LABEL[k];
+    kind.append(o);
+  }
+  kind.onchange = () => {
+    const seg = editingEl && editingEl.closest('.seg');
+    if (!seg || !docState) return;
+    const idx = Number(seg.dataset.index);
+    const block = docState.blocks[idx];
+    if (!block) return;
+    const body = bodyOf(block.kind, block.text);
+    block.kind = kind.value;
+    block.text = withPrefix(block.kind, body);
+    paintSeg(seg, block, idx);
+    editingEl = seg.querySelector('.p');
+    docState.dirty = true;
+  };
+  bar.append(kind, sep());
+
+  const saveBtn = button('保存并重排', '写回 issue.md 并重排公众号', () => saveDoc());
+  saveBtn.style.marginLeft = 'auto';
+  saveBtn.style.background = '#1d1f24';
+  saveBtn.style.color = '#fff';
+  saveBtn.style.padding = '0 12px';
+  bar.append(saveBtn);
+  return bar;
+}
+
+function segClass(kind) {
+  if (kind === 'heading') return 'p heading';
+  if (kind === 'big') return 'p big';
+  if (kind === 'note') return 'p note';
+  if (kind === 'list') return 'p list';
+  return 'p';
+}
+
+function paintSeg(seg, block, index) {
+  seg.className = 'seg' + (block.kind === 'heading' ? ' h' : '');
+  seg.dataset.index = String(index);
+
+  const ops = document.createElement('div');
+  ops.className = 'ops';
+  const op = (label, title, fn) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.textContent = label;
+    b.title = title;
+    b.onmousedown = event => event.preventDefault();
+    b.onclick = fn;
+    return b;
+  };
+  ops.append(
+    op('↑', '上移', () => moveSeg(index, -1)),
+    op('↓', '下移', () => moveSeg(index, 1)),
+    op('✕', '删除这一段', () => removeSeg(index)),
+  );
+
+  const bodyEl = document.createElement('div');
+  bodyEl.className = segClass(block.kind);
+  bodyEl.contentEditable = 'true';
+  bodyEl.dataset.index = String(index);
+
+  if (block.kind === 'code' || block.kind === 'fig') {
+    bodyEl.textContent = bodyOf(block.kind, block.text);
+    bodyEl.style.fontFamily = 'var(--mono)';
+    bodyEl.style.fontSize = '13px';
+    bodyEl.style.background = '#f7f7f5';
+    bodyEl.style.padding = '10px 12px';
+    bodyEl.style.borderRadius = '6px';
+    bodyEl.style.whiteSpace = 'pre-wrap';
+  } else if (block.kind === 'list') {
+    bodyEl.innerHTML = bodyOf(block.kind, block.text)
+      .split('\n')
+      .map(line => '<div class="li">' + (mdToHtml(line) || '<br>') + '</div>')
+      .join('');
+  } else {
+    bodyEl.innerHTML = mdToHtml(bodyOf(block.kind, block.text));
+  }
+
+  bodyEl.onfocus = () => { editingEl = bodyEl; };
+  bodyEl.oninput = () => syncSeg(bodyEl);
+  bodyEl.onpaste = event => {
+    event.preventDefault();
+    const text = (event.clipboardData.getData('text/plain') || '').replace(/\r/g, '');
+    document.execCommand('insertText', false, text);
+  };
+
+  seg.textContent = '';
+  seg.append(ops, bodyEl);
+}
+
+function syncSeg(node) {
+  if (!docState) return;
+  const idx = Number(node.dataset.index);
+  const block = docState.blocks[idx];
+  if (!block) return;
+  block.text = withPrefix(block.kind, htmlToMd(node));
+  docState.dirty = true;
+}
+
+function moveSeg(index, delta) {
+  if (!docState) return;
+  const target = index + delta;
+  if (target < 0 || target >= docState.blocks.length) return;
+  const list = docState.blocks;
+  const swap = list[index];
+  list[index] = list[target];
+  list[target] = swap;
+  docState.dirty = true;
+  renderDocBody();
+}
+
+function removeSeg(index) {
+  if (!docState) return;
+  docState.blocks.splice(index, 1);
+  docState.dirty = true;
+  renderDocBody();
+}
+
+function addSeg(kind) {
+  if (!docState) return;
+  const count = docState.blocks.filter(b => b.kind === 'heading').length;
+  docState.blocks.push({
+    kind,
+    text: kind === 'heading' ? '## ' + String(count + 1).padStart(2, '0') + ' 新小节' : '',
+  });
+  docState.dirty = true;
+  renderDocBody();
+}
+
+function renderDocBody() {
+  if (!docState) return;
+  const host = el('docBody');
+  if (!host) return;
+  host.textContent = '';
+  docState.blocks.forEach((block, index) => {
+    const seg = document.createElement('div');
+    host.append(seg);
+    paintSeg(seg, block, index);
+  });
+
+  const addRow = document.createElement('div');
+  addRow.style.cssText = 'margin-top:28px;padding-top:14px;border-top:1px dashed var(--hair);display:flex;gap:8px;flex-wrap:wrap;align-items:center';
+  const addBtn = document.createElement('button');
+  addBtn.type = 'button';
+  addBtn.textContent = '＋ 继续写一段';
+  addBtn.style.cssText = 'border:0;background:transparent;color:var(--muted);font:600 12px var(--sans);cursor:pointer;padding:0';
+  addBtn.onclick = () => addSeg('para');
+  addRow.append(addBtn);
+  for (const k of ['heading', 'list', 'note', 'big']) {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.textContent = KIND_LABEL[k];
+    b.style.cssText = 'border:1px solid var(--hair);background:#fff;border-radius:6px;padding:2px 8px;font:11px var(--sans);color:var(--muted);cursor:pointer';
+    b.onclick = () => addSeg(k);
+    addRow.append(b);
+  }
+  host.append(addRow);
+}
+
+function renderDocHead() {
+  const host = el('docHead');
+  if (!host || !docState) return;
+  host.textContent = '';
+  const fields = docState.fields;
+  const at = key => fields.findIndex(f => f.key === key);
+
+  const title = document.createElement('input');
+  title.className = 'title';
+  title.placeholder = '标题';
+  title.value = (fields[at('title')] || {}).value || '';
+  title.oninput = () => {
+    const i = at('title');
+    if (i >= 0) { fields[i].value = title.value; docState.dirty = true; }
+  };
+
+  const lede = document.createElement('textarea');
+  lede.className = 'lede';
+  lede.rows = 2;
+  lede.placeholder = '一句话导语，说清这篇讲什么';
+  lede.value = (fields[at('lede')] || {}).value || '';
+  lede.oninput = () => {
+    const i = at('lede');
+    if (i >= 0) { fields[i].value = lede.value; docState.dirty = true; }
+  };
+
+  const hr = document.createElement('div');
+  hr.className = 'hr';
+  host.append(title, lede, hr);
+}
+
+async function showEditor() {
+  if (!slug) return;
+  el('stage').textContent = '';
+  const wrap = document.createElement('div');
+  wrap.append(makeToolbar(), makeRuler());
+
+  const doc = document.createElement('div');
+  doc.className = 'doc';
+  const head = document.createElement('div');
+  head.className = 'head';
+  head.id = 'docHead';
+  const body = document.createElement('div');
+  body.className = 'body';
+  body.id = 'docBody';
+  doc.append(head, body);
+  wrap.append(doc);
+  el('stage').append(wrap);
+
+  if (!docState || docState.slug !== slug) {
+    const data = await get(API + '/issue?slug=' + encodeURIComponent(slug));
+    if (!data.ok) {
+      el('stage').innerHTML = '<p class="hint">读不到 issue.md：' + esc(data.message || '') + '</p>';
+      return;
+    }
+    docState = { slug, fields: data.fields || [], blocks: data.blocks || [], dirty: false };
+  }
+  renderDocHead();
+  renderDocBody();
+}
+
+async function saveDoc() {
+  if (!docState || !slug) return;
+  log('保存中：写回 issue.md 并重排公众号…');
+  try {
+    const data = await get(API + '/issue', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ slug, fields: docState.fields, blocks: docState.blocks }),
+    });
+    log((data.ok ? '✅ ' : '❌ ') + (data.message || ''));
+    if (data.ok) {
+      docState.dirty = false;
+      await load();
+    }
+  } catch (e) {
+    log('保存失败：' + e.message);
+  }
+}
+
 async function load() {
   const data = await get(API + '/state');
   if (!data.ok) { log('读取失败：' + (data.message || '')); return; }
   state = data;
   if (slug && !state.issues.some(i => i.slug === slug)) slug = null;
   render();
+  await loadSettings();
+  if (slug) setTab(tab);
 }
 
 async function publish(targets) {
@@ -217,8 +845,9 @@ async function publish(targets) {
 }
 
 el('refresh').onclick = load;
-el('btnWechat').onclick = showWechat;
-el('btnCards').onclick = showCards;
+el('selTheme').onchange = event => { void applyTheme(event.target.value); };
+el('selFont').onchange = event => { void applyFont(event.target.value); };
+for (const b of el('tabs').querySelectorAll('button')) b.onclick = () => setTab(b.dataset.tab);
 el('btnPublish').onclick = () => publish(['wechat', 'xhs']);
 el('btnNew').onclick = async () => {
   const next = prompt('新一期的 slug（例：2026-12-05-openai）');

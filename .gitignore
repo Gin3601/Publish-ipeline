@@ -1,15 +1,16 @@
-# 依赖与产物
+# 依赖
 node_modules/
 package-lock.json
 
 # 流水线产物
 out/
 
-# 内容成品（仓库里只保留 _template，成品是个人内容）
+# 内容成品（仓库只保留模板；成品是个人内容）
 content/*/
 !content/_template/
+!content/_analysis-template/
 
-# 设计稿（体积大，不随插件分发）
+# 设计稿
 design/
 
 # 系统与编辑器

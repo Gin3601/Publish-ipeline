@@ -6,13 +6,16 @@
     --hair: #e7ded0;
     --paper: #fdfbf7;
     --wash: #f7f2e8;
+    --font-title: "Microsoft YaHei", "PingFang SC", "Hiragino Sans GB", sans-serif;
+    --font-body: "Microsoft YaHei", "PingFang SC", "Hiragino Sans GB", sans-serif;
+    --font-mono: var(--font-mono);
   }
   * { margin: 0; padding: 0; box-sizing: border-box; }
   html { -webkit-text-size-adjust: 100%; }
   body {
     background: var(--paper);
     color: var(--body);
-    font-family: "Microsoft YaHei", "PingFang SC", "Hiragino Sans GB", sans-serif;
+    font-family: var(--font-body);
     font-size: 17.5px;
     line-height: 1.95;
     letter-spacing: 0.01em;
@@ -21,7 +24,7 @@
   .page { max-width: 700px; margin: 0 auto; padding: 72px 0 56px; }
 
   .kicker {
-    font-family: Consolas, "Cascadia Mono", monospace;
+    font-family: var(--font-mono);
     font-size: 12px; letter-spacing: 0.16em; color: var(--muted);
     text-transform: uppercase;
   }
@@ -29,17 +32,18 @@
 
   h1 {
     margin-top: 20px;
+    font-family: var(--font-title);
     font-size: 38px; line-height: 1.34; font-weight: 700;
     letter-spacing: -0.012em; color: var(--ink);
   }
   .lede {
     margin-top: 26px; padding-left: 16px;
     border-left: 2px solid var(--accent);
-    font-size: 18px; line-height: 1.85; color: #5c5548;
+    font-size: 18px; line-height: 1.85; color: var(--body);
   }
   .meta {
     margin-top: 26px;
-    font-family: Consolas, "Cascadia Mono", monospace;
+    font-family: var(--font-mono);
     font-size: 12.5px; letter-spacing: 0.06em; color: var(--muted);
   }
   .meta span + span::before { content: "·"; margin: 0 9px; color: var(--hair); }
@@ -49,17 +53,18 @@
   figure.hero { margin-top: 44px; }
   figcaption {
     margin-top: 11px;
-    font-family: Consolas, "Cascadia Mono", monospace;
+    font-family: var(--font-mono);
     font-size: 12px; line-height: 1.7; letter-spacing: 0.05em; color: var(--muted);
   }
 
   h2 {
     margin-top: 58px;
+    font-family: var(--font-title);
     font-size: 22px; line-height: 1.6; font-weight: 700; color: var(--ink);
     letter-spacing: -0.005em;
   }
   h2 i {
-    font-family: Consolas, monospace; font-style: normal;
+    font-family: var(--font-mono); font-style: normal;
     font-size: 13px; color: var(--accent); letter-spacing: 0.08em;
     margin-right: 12px; vertical-align: 2px;
   }
@@ -67,8 +72,8 @@
   p { margin-top: 22px; }
   strong { font-weight: 700; color: var(--ink); }
   code {
-    font-family: Consolas, "Cascadia Mono", monospace;
-    font-size: 0.88em; color: #3a352a;
+    font-family: var(--font-mono);
+    font-size: 0.88em; color: var(--body);
     background: var(--wash); padding: 1px 5px; border-radius: 2px;
     word-break: break-word;
   }
@@ -77,15 +82,15 @@
     background: var(--wash); border: 1px solid var(--hair);
     overflow-x: auto;
   }
-  pre code { background: none; padding: 0; font-size: 14px; line-height: 1.85; color: #2b2620; }
+  pre code { background: none; padding: 0; font-size: 14px; line-height: 1.85; color: var(--body); }
   ul { margin-top: 20px; padding-left: 22px; }
   li { margin-top: 10px; }
   li::marker { color: var(--accent); }
 
   .note {
     margin-top: 28px; padding: 16px 20px;
-    background: #fbf3ee; border-left: 2px solid var(--accent);
-    font-size: 16px; color: #4a453c;
+    background: var(--wash); border-left: 2px solid var(--accent);
+    font-size: 16px; color: var(--body);
   }
 
   .cta {
@@ -95,24 +100,24 @@
   .cta .t { font-size: 13px; color: var(--muted); letter-spacing: 0.04em; }
   .cta a {
     display: inline-block; margin-top: 8px;
-    font-family: Consolas, monospace; font-size: 15px;
+    font-family: var(--font-mono); font-size: 15px;
     color: var(--ink); text-decoration: none;
     border-bottom: 1px solid var(--accent); padding-bottom: 1px;
     overflow-wrap: anywhere;
   }
   .dl {
     margin-top: 18px; padding-top: 16px; border-top: 1px dashed var(--hair);
-    font-size: 15px; color: #4a453c;
+    font-size: 15px; color: var(--body);
   }
   .dl a {
-    font-family: Consolas, monospace; font-size: 14px; color: var(--accent);
+    font-family: var(--font-mono); font-size: 14px; color: var(--accent);
     text-decoration: none; border-bottom: 1px solid var(--accent);
   }
   .dl span { color: var(--muted); font-size: 13px; }
 
   .colophon {
     margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--hair);
-    font-family: Consolas, "Cascadia Mono", monospace;
+    font-family: var(--font-mono);
     font-size: 12px; letter-spacing: 0.06em; color: var(--muted);
     display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap;
   }
@@ -130,3 +135,15 @@
     .page { padding: 0; max-width: none; }
     figure svg { border-color: #ccc; }
   }
+
+  /* 大字块：:::big —— 导语 / 金句 */
+  .big {
+    margin-top: 30px; padding-left: 18px;
+    border-left: 3px solid var(--accent);
+    font-family: var(--font-title);
+    font-size: 21px; line-height: 1.72; color: var(--ink); font-weight: 600;
+  }
+  mark { background: var(--wash); color: var(--ink); padding: 0 2px; }
+  u { text-decoration: underline; text-underline-offset: 3px; }
+  s { text-decoration: line-through; opacity: .8; }
+  sup, sub { font-size: .72em; line-height: 0; }

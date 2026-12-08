@@ -1,7 +1,7 @@
 {
   "name": "dsh-publish-pipeline",
   "version": "1.1.0",
-  "description": "一期内容两个出口：Markdown 出公众号长文 HTML，JSON 出小红书 7 张 3:4 卡片，附体检。作为 DSH skill 安装，装完说一句「出一期」就能用。",
+  "description": "把「发布流水线」接进 DeepSeek Harness：左侧栏面板选期、出稿、看卡片、切主题，附一份写稿 skill。自带一份流水线脚本，独立可用；也可用环境变量 PUBLISH_PIPELINE_ROOT 指向外部流水线。",
   "type": "module",
   "main": "index.js",
   "exports": {
@@ -21,10 +21,12 @@
     "check.mjs",
     "doctor.mjs",
     "new.mjs",
+    "news.mjs",
     "lib",
     "templates",
     "scripts",
     "content/_template",
+    "content/_analysis-template",
     "skills",
     "locale/*.json",
     "docs",
@@ -62,8 +64,5 @@
       "immediately": true,
       "inject": []
     }
-  },
-  "scripts": {
-    "doctor": "node doctor.mjs"
   }
 }

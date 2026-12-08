@@ -5,6 +5,7 @@ import { fileURLToPath } from 'node:url'
 import { parseIssue, renderBody, renderWechat } from './lib/wechat.mjs'
 import { renderXhs, renderCapture, cardIds, readJson } from './lib/xhs.mjs'
 import { themeOf, themeCss } from './lib/theme.mjs'
+import { fontOf, fontCss } from './lib/fonts.mjs'
 
 const ROOT = dirname(fileURLToPath(import.meta.url))
 const args = process.argv.slice(2)
@@ -37,7 +38,8 @@ if (wantWechat) {
   const { meta, body } = parseIssue(readFileSync(issuePath, 'utf8'))
   const bodyHTML = renderBody(body, { figsDir: join(contentDir, 'figs') })
   const theme = themeOf(contentDir)
-  const css = readFileSync(join(ROOT, 'templates', 'wechat.css'), 'utf8').replace(/^\uFEFF/, '') + themeCss(theme, 'wechat')
+  const font = fontOf(contentDir)
+  const css = readFileSync(join(ROOT, 'templates', 'wechat.css'), 'utf8').replace(/^\uFEFF/, '') + themeCss(theme, 'wechat') + fontCss(font)
 
   let attached = null
   const docxPath = join(contentDir, 'attach.docx')
@@ -57,7 +59,7 @@ if (exportFigs && wantWechat) {
   if (existsSync(figsSrc)) {
     mkdirSync(figsOut, { recursive: true })
     const cssVars = readFileSync(join(ROOT, 'templates', 'wechat.css'), 'utf8').replace(/^\uFEFF/, '')
-    const themeCssText = themeCss(themeOf(contentDir), 'wechat')
+    const themeCssText = themeCss(themeOf(contentDir), 'wechat') + fontCss(fontOf(contentDir))
     const CHROME = process.env.CHROME || 'C:/Program Files/Google/Chrome/Application/chrome.exe'
     let n = 0
     for (const file of readdirSync(figsSrc).filter(f => f.endsWith('.svg'))) {
@@ -99,7 +101,7 @@ if (wantXhs) {
   const xhsPath = join(contentDir, 'xhs.json')
   if (existsSync(xhsPath)) {
     const spec = readJson(xhsPath)
-    const xhsCss = readFileSync(join(ROOT, 'templates', 'xhs.css'), 'utf8').replace(/^\uFEFF/, '') + themeCss(themeOf(contentDir), 'xhs')
+    const xhsCss = readFileSync(join(ROOT, 'templates', 'xhs.css'), 'utf8').replace(/^\uFEFF/, '') + themeCss(themeOf(contentDir), 'xhs') + fontCss(fontOf(contentDir))
     writeFileSync(join(outDir, 'xhs.html'), renderXhs(spec, xhsCss))
     writeFileSync(join(outDir, 'xhs-capture.html'), renderCapture(spec, xhsCss))
     writeFileSync(join(outDir, 'xhs-ids.txt'), cardIds(spec).join(','))

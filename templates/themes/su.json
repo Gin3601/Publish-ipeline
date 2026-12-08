@@ -1,0 +1,31 @@
+{
+  "id": "su",
+  "name": "素",
+  "desc": "白纸黑字、细灰线；彩色只留给插图和配图",
+  "wechat": {
+    "--paper": "#ffffff",
+    "--ink": "#0d0d0d",
+    "--body": "#1a1a1a",
+    "--muted": "#8a8f98",
+    "--accent": "#111111",
+    "--accent-2": "#5a5f66",
+    "--hair": "#e2e4e7",
+    "--wash": "#f4f5f7"
+  },
+  "xhs": {
+    "--paper": "#ffffff",
+    "--ink": "#0d0d0d",
+    "--accent": "#111111",
+    "--accent-2": "#5a5f66",
+    "--text-body": "#1a1a1a",
+    "--text-secondary": "#5a5f66",
+    "--text-helper": "#8a8f98",
+    "--line": "#e2e4e7",
+    "--grey-1": "#f4f5f7"
+  },
+  "palette": [
+    "#111111",
+    "#3a3f45",
+    "#6b7280"
+  ]
+}

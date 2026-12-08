@@ -20,6 +20,8 @@
      mono 栈里保留中文字体，避免中文回落到宋体。 */
   --sans:'Inter','Segoe UI','Noto Sans SC','Microsoft YaHei',system-ui,sans-serif;
   --mono:'JetBrains Mono','Cascadia Mono',Consolas,'Noto Sans SC',monospace;
+  --font-title:var(--sans);
+  --font-body:var(--sans);
 
   /* 大字号光学左缘补偿（相对字号 em）：
      168px 的数字比 96px 标题的字形左边距更大，分开给，别共用一个值。 */
@@ -27,7 +29,7 @@
 }
 *{box-sizing:border-box; margin:0; padding:0;}
 html,body{-webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale;}
-body{background:#8f8f8f; font-family:var(--sans);}
+body{background:#8f8f8f; font-family:var(--font-body);}
 .wrap{padding:var(--sp-5); display:flex; flex-direction:column; gap:var(--sp-5); align-items:flex-start;}
 
 .poster{width:1080px; height:1440px; background:var(--paper); color:var(--ink); position:relative; overflow:hidden; flex:none;}
@@ -37,8 +39,8 @@ body{background:#8f8f8f; font-family:var(--sans);}
 .x-kick{font-family:var(--mono); font-size:20px; line-height:24px; font-weight:500; letter-spacing:.12em; text-transform:uppercase; color:var(--text-helper);}
 .x-meta{font-family:var(--mono); font-size:20px; line-height:24px; font-weight:500; letter-spacing:.04em; color:var(--text-helper);}
 .x-num{font-weight:200; font-size:168px; line-height:144px; letter-spacing:-.04em; margin-left:var(--opt-num); color:var(--accent); font-variant-numeric:tabular-nums;}
-.x-h1{font-size:96px; font-weight:300; line-height:104px; letter-spacing:-.02em; margin-left:var(--opt-h1); text-wrap:balance;}
-.x-h2{font-size:56px; font-weight:400; line-height:64px; letter-spacing:-.01em; margin-left:var(--opt-h2); text-wrap:balance;}
+.x-h1{font-family:var(--font-title); font-size:96px; font-weight:300; line-height:104px; letter-spacing:-.02em; margin-left:var(--opt-h1); text-wrap:balance;}
+.x-h2{font-family:var(--font-title); font-size:56px; font-weight:400; line-height:64px; letter-spacing:-.01em; margin-left:var(--opt-h2); text-wrap:balance;}
 .x-lead{font-size:32px; line-height:48px; font-weight:400; color:var(--text-body); text-wrap:pretty;}
 .x-body{font-size:26px; line-height:40px; font-weight:400; color:var(--text-body); text-wrap:pretty;}
 .x-small{font-size:22px; line-height:32px; font-weight:500; color:var(--text-secondary); text-wrap:pretty;}
